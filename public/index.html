@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Torra Meet | Premium Screen Casting</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:,">
+</head>
+<body>
+    <div id="app">
+        <!-- Landing Section -->
+        <section id="landing" class="screen active">
+            <div class="glass-card">
+                <header>
+                    <div class="logo">Torra <span>Meet</span></div>
+                    <p>Secure, lag-free screen casting for everyone.</p>
+                </header>
+
+                <div class="tabs">
+                    <button id="tab-create" class="active">Host Session</button>
+                    <button id="tab-join">Join Session</button>
+                </div>
+
+                <div class="forms">
+                    <form id="create-form" class="form-container active" onsubmit="return false;">
+                        <input type="text" id="create-room-id" placeholder="Room ID (e.g. MyClass)" required>
+                        <input type="password" id="create-password" placeholder="Set Password" required>
+                        <button id="btn-create" type="submit" class="primary">Start Casting</button>
+                    </form>
+
+                    <form id="join-form" class="form-container" onsubmit="return false;">
+                        <input type="text" id="join-room-id" placeholder="Room ID" required>
+                        <input type="password" id="join-password" placeholder="Enter Password" required>
+                        <button id="btn-join" type="submit" class="primary">Watch Stream</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Room Section -->
+        <section id="room" class="screen">
+            <nav class="room-nav">
+                <div class="logo-small">Torra <span>Meet</span></div>
+                <div class="room-info">
+                    <span id="display-room-id"></span>
+                    <span class="badge" id="viewer-count">0 Viewers</span>
+                </div>
+                <button id="btn-leave" class="secondary">Leave</button>
+            </nav>
+
+            <main class="stream-container">
+                <div id="video-wrapper" class="glass-panel">
+                    <video id="remote-video" autoplay playsinline></video>
+                    <video id="local-video" autoplay playsinline muted class="hidden"></video>
+                    
+                    <div id="placeholder" class="placeholder-content">
+                        <div class="pulsing-circle"></div>
+                        <h3>Waiting for host to share...</h3>
+                    </div>
+
+                    <div class="controls">
+                        <button id="btn-share" class="action-btn hidden">Share Screen</button>
+                        <button id="btn-stop-share" class="action-btn hidden danger">Stop Sharing</button>
+                    </div>
+                </div>
+            </main>
+        </section>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
