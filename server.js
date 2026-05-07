@@ -12,7 +12,7 @@ const io = new Server(server, {
     }
 });
 
-app.use(express.static('public'));
+app.use(express.static(path.join(__dirname, 'public')));
 
 const rooms = new Map(); // roomId -> { password, hostId, viewers: Set }
 
